@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Connect Fore! | Mitul Goel</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Connect Fore!, a golf-themed match-4 puzzle roguelike by a four-person team, built in Unity for EECS 494 at the University of Michigan." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* Project artwork: floats beside the overview on wide screens, full width on phones */
+			.project-art { width: 22em; max-width: 45%; border-radius: 0.5em; overflow: hidden; box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35); }
+			.project-art img { display: block; width: 100%; }
+			@media screen and (max-width: 736px) {
+				.image.left.project-art { float: none; display: block; width: 100%; max-width: 100%; margin: 0 0 2em 0; }
+			}
+			.clear { clear: both; }
+
+			/* Contributions list: bold title with a short paragraph under it */
+			ul.contributions li { margin-bottom: 1.25em; }
+			ul.contributions li p { margin: 0.25em 0 0 0; }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<a href="index.html" class="title">Mitul Goel</a>
+				<nav>
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="index.html#games">Games</a></li>
+						<li><a href="metroid.html">Metroid</a></li>
+						<li><a href="echo-heist.html">Echo Heist</a></li>
+						<li><a href="connect-fore.html" class="active">Connect Fore!</a></li>
+					</ul>
+				</nav>
+			</header>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<section id="main" class="wrapper">
+						<div class="inner">
+							<h1 class="major">Connect Fore!</h1>
+
+							<span class="image left project-art"><img src="images/connect-fore-board.jpg" alt="Connect Fore!: a nine-column board of colored golf balls on a driving range at dusk, with one column highlighted for the next shot." /></span>
+
+							<h2>Project Overview</h2>
+							<p>The third project in EECS 494: Video Game Design and Implementation at the University of Michigan is a team game developed over several milestones, from prototype to a final showcase build. Ours is <em>Connect Fore!</em>, a golf-themed match-4 puzzle roguelike made by a team of four: James Griffin, Victor Chan, Zachary Gillespie, and me.</p>
+							<p>Each hole, you play colored balls from your bag onto a 9x9 board and score by lining up four or more of a color. Clubs in your bag multiply what each line is worth, and between holes you visit a pro shop to buy clubs, fittings, lessons and ball upgrades. Special balls such as Shift, Flip, Explosive, Sleeper and Antigravity change how the board plays, so every run through the 18-hole round builds a different bag.</p>
+							<p>The game was made in Unity using C#.</p>
+
+							<div class="clear"></div>
+
+							<h2>My Contributions</h2>
+														<ul class="contributions">
+								<li>
+									<strong>Antigravity Ball</strong>
+									<p>I designed and implemented a new special ball that floats in place when the balls beneath it clear, matches as its own color while it floats, and falls with the stack above it only when a played ball lands on it. This meant changing how gravity and landing work on the board, adding the ball to the shop and Collection, covering it with automated rules tests, and adding a floating visual effect so players can see which balls are held up.</p>
+								</li>
+								<li>
+									<strong>Display Settings</strong>
+									<p>I added fullscreen, borderless window and windowed modes with a resolution selector to the Settings screen. Choices are saved between launches, and the buttons follow the real window state when a player switches modes with Alt+Enter.</p>
+								</li>
+								<li>
+									<strong>Playtest-Driven Fixes</strong>
+									<p>Based on feedback from playtesters, I changed special-ball previews to play once and hold their result instead of looping, and fixed the replace-a-club flow in the shop so a replaced club pays back its sell value toward the new one.</p>
+								</li>
+								<li>
+									<strong>Game Trailer and Marketing</strong>
+									<p>I recorded the gameplay footage and the voice-over for the game trailer. I also made the title cards, the game tile artwork and animated GIFs for the showcase, ran a usability study with a presentation of its findings, and helped assemble the devblog and itch.io page.</p>
+								</li>
+							</ul>
+
+							<h2>Built With</h2>
+							<p>Unity, C#, Unity UI, Universal Render Pipeline 2D, and the Input System. Game rules are written as plain deterministic C# separate from the presentation layer, which lets runs be saved and replayed from a seed and an action log, and be covered by automated tests.</p>
+
+							<h2>Play the Game</h2>
+							<ul class="actions">
+								<li><a href="https://gomitul.itch.io/connect-fore" target="_blank" rel="noopener" class="button primary">Play on itch.io</a></li>
+								<li><a href="index.html#games" class="button">Back to portfolio</a></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer" class="wrapper alt">
+				<div class="inner">
+					<ul class="menu">
+						<li>&copy; Mitul Goel. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
