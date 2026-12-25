@@ -1,208 +1,116 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Mitul Goel | Game Development Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Game development portfolio of Mitul Goel, Computer Science student at the University of Michigan." />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<style>
-			/* Desktop: fixed-size project image (matches the Samus artwork's shape) that no longer stretches with the text.
-			   It sits beside the project title and stays in view (sticky) while the text scrolls past. */
-			@media screen and (min-width: 981px) {
-				.spotlights > section > .image {
-					align-self: flex-start;
-					flex-shrink: 0;
-					width: 24em;
-					aspect-ratio: 402 / 352;
-					margin: 4em 0 4em 3em;
-					position: sticky;
-					top: 3em;
-					border-radius: 0.5em;
-					overflow: hidden;
-					box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35);
-				}
-			}
-			/* Phones/tablets: full-width banner in the artwork's own shape, so nothing gets cropped */
-			@media screen and (max-width: 980px) {
-				.spotlights > section > .image {
-					height: auto !important;
-					min-height: 0 !important;
-					aspect-ratio: 402 / 352;
-				}
-			}
-			/* 981-1280px: the sidebar becomes a top bar, so stick the image just below it */
-			@media screen and (min-width: 981px) and (max-width: 1280px) {
-				.spotlights > section > .image {
-					top: 6em;
-				}
-			}
-		</style>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitul Goel | Software Engineer</title>
+<meta name="description" content="Mitul Goel: backend, distributed systems, data engineering and game projects. Computer Science, University of Michigan.">
+<meta property="og:title" content="Mitul Goel | Software Engineer">
+<meta property="og:description" content="Mitul Goel: backend, distributed systems, data engineering and game projects. Computer Science, University of Michigan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="name" href="index.html">Mitul Goel</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#games">Games</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <h1>I build systems that keep working when parts of them don’t.</h1>
+    <p>I’m Mitul Goel, a software engineer finishing a B.S.E. in Computer Science at the University of Michigan (December 2026). I work on backend services, data pipelines, low-level systems and games.</p>
+    <div class="row"><a class="btn primary" href="#work">See my work</a><a class="btn" href="https://github.com/Mitulol">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mitul-goel">LinkedIn</a></div>
+  </div>
+  <div class="demo">
+  <h2>Try to break it</h2>
+  <p>Stop a server while reports are arriving. The load balancer retries them on a healthy one.</p>
+  <svg id="flow" viewBox="0 0 480 260" role="img" aria-label="Device reports flow through a load balancer to three service replicas">
+    <path class="wire" d="M70 130H172M172 130L360 46M172 130H360M172 130L360 214"/>
+    <rect class="node" x="10" y="104" width="76" height="52" rx="8"/><text x="48" y="135" text-anchor="middle">devices</text>
+    <rect class="node" x="126" y="104" width="96" height="52" rx="8"/><text x="174" y="127" text-anchor="middle">load</text><text x="174" y="143" text-anchor="middle">balancer</text>
+    <g id="r0"><rect class="node" x="360" y="20" width="112" height="52" rx="8"/><text x="416" y="42" text-anchor="middle">replica 1</text><text class="state" x="416" y="60" text-anchor="middle">healthy</text></g><g id="r1"><rect class="node" x="360" y="104" width="112" height="52" rx="8"/><text x="416" y="126" text-anchor="middle">replica 2</text><text class="state" x="416" y="144" text-anchor="middle">healthy</text></g><g id="r2"><rect class="node" x="360" y="188" width="112" height="52" rx="8"/><text x="416" y="210" text-anchor="middle">replica 3</text><text class="state" x="416" y="228" text-anchor="middle">healthy</text></g>
+  </svg>
+  <div class="kill"><button type="button" aria-pressed="false">Stop replica 1</button><button type="button" aria-pressed="false">Stop replica 2</button><button type="button" aria-pressed="false">Stop replica 3</button></div>
+  <div class="tally" aria-live="off">
+    <div><b id="ok">0</b><span>reports accepted</span></div>
+    <div><b id="retried">0</b><span>retried</span></div>
+    <div><b id="lost">0</b><span>dropped</span></div>
+  </div>
+  <p class="note">A browser illustration of the failover in my <a href="https://github.com/Mitulol/Fleet-Policy-Manager">Fleet Policy Manager</a>, not a live service.</p>
+</div>
+</div>
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#games">Games</a></li>
-							<li><a href="#skills">Skills</a></li>
-							<li><a href="#contact">Contact</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
+<section class="section" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <article class="feature">
+  <div><h3>Fleet Policy Manager</h3><p>A device management platform: registry, policy and compliance services, each with its own database, behind one gateway. Policy rollouts travel over a Redis Streams consumer group.</p><p>On Azure it took a 700-device fleet at about 200 requests per second with zero errors, scaling from 1 to 5 replicas.</p><p class="stack">Python, PostgreSQL, Redis, Docker, Azure Container Apps, Bicep</p><p class="links"><a href="https://github.com/Mitulol/Fleet-Policy-Manager">Code and design notes</a></p></div>
+  <figure class="figure"><div class="bar "><span>Before load</span><span><i style="--w:20%"></i></span><b>1</b></div><div class="bar after"><span>Under load</span><span><i style="--w:100%"></i></span><b>5</b></div><figcaption>Compliance service replicas, autoscaled on request concurrency.</figcaption></figure>
+</article><article class="feature">
+  <div><h3>SnapTrack API</h3><p>A photo tracking API with JWT auth, an async thumbnail pipeline and a cache that fails soft when Redis is down.</p><p>Load testing exposed a throughput ceiling. I traced it to a hardcoded worker count and a blocking call on the event loop, and fixed both.</p><p class="stack">FastAPI, PostgreSQL, Celery, Redis, k6, Schemathesis. Built during my SoftSensor.ai internship.</p><p class="links"><a href="https://github.com/Mitulol/snaptrack-api">Code</a></p></div>
+  <figure class="figure"><div class="bar "><span>Before</span><span><i style="--w:43%"></i></span><b>88 req/s</b></div><div class="bar after"><span>After</span><span><i style="--w:100%"></i></span><b>207 req/s</b></div><figcaption>Throughput at 200 concurrent users. Error rate fell from 0.32% to 0%.</figcaption></figure>
+</article><article class="feature">
+  <div><h3>Open source: go-mysql-server</h3><p>A merged contribution to DoltHub’s MySQL-compatible SQL engine written in Go. <code>CONCAT</code> and <code>CONCAT_WS</code> now respect <code>@@max_allowed_packet</code>, checking the size before building an oversized string.</p><p>The full test suite caught a regression from my change, which I fixed before it merged.</p><p class="stack">Go, SQL, unit and end-to-end engine tests</p><p class="links"><a href="https://github.com/dolthub/go-mysql-server/commit/fb249ec">Merged commit</a></p></div>
+  <figure class="figure"><pre><span class="r">- returns a string of any size</span>
+<span class="g">+ returns NULL, warning 1301,
++ when the result would exceed
++ @@max_allowed_packet</span></pre><figcaption>The behavior change, matching MySQL.</figcaption></figure>
+</article><article class="feature">
+  <div><h3>Kubernetes Reliability Sentinel</h3><p>A controller that watches pods and nodes, applies eight reliability rules and reports through Kubernetes Events and Prometheus metrics, with least-privilege access.</p><p>I broke a live cluster on purpose to check it: an out-of-memory kill was flagged in about 1.6 seconds.</p><p class="stack">Go, client-go, Kubernetes, Prometheus</p><p class="links"><a href="https://github.com/Mitulol/kube-reliability-sentinel">Code and design notes</a></p></div>
+  <figure class="figure"><div class="bar after"><span>Alerts sent</span><span><i style="--w:4%"></i></span><b>1</b></div><div class="bar "><span>Suppressed</span><span><i style="--w:100%"></i></span><b>25</b></div><figcaption>Repeat alerts are deduplicated, so one failure sends one alert.</figcaption></figure>
+</article><article class="feature">
+  <div><h3>RAG with an evaluation harness</h3><p>Question answering over technical documentation with a locally run Phi-3 model, plus a two-judge harness that includes unanswerable trap questions.</p><p>The model grading itself missed 2 of 3 injected hallucinations, which is why the harness keeps an independent judge.</p><p class="stack">Python, Ollama, retrieval-augmented generation, Claude as second judge</p><p class="links"><a href="https://github.com/Mitulol/foundry-rag">Code and results</a></p></div>
+  <figure class="figure"><div class="bar "><span>No retrieval</span><span><i style="--w:12%"></i></span><b>12%</b></div><div class="bar after"><span>With retrieval</span><span><i style="--w:92%"></i></span><b>92%</b></div><figcaption>Answer correctness in a side-by-side test.</figcaption></figure>
+</article>
+</div></section>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+<section class="section" aria-labelledby="more"><div class="wrap">
+  <h2 id="more">More projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="systems" aria-pressed="false">Operating systems and concurrency</button><button type="button" data-filter="network" aria-pressed="false">Networking</button><button type="button" data-filter="data" aria-pressed="false">Data</button><button type="button" data-filter="ml" aria-pressed="false">Machine learning</button><button type="button" data-filter="web" aria-pressed="false">Web</button></div>
+  <ul class="index"><li data-tags="systems"><h3><a href="https://github.com/Mitulol/compositor-sim">Display compositor simulation</a></h3><p>Five render threads feed a 60Hz compositor. Compared a mutex slot with a lock-free triple buffer, which published 2.5 to 4 times faster under saturation.</p><span class="lang">C++</span></li><li data-tags="systems network"><h3><a href="https://github.com/Mitulol/network-file-server">Network file server</a></h3><p>Concurrent, crash-consistent file server with hand-over-hand reader-writer locking and careful validation of untrusted requests.</p><span class="lang">C++20, Boost</span></li><li data-tags="systems"><h3><a href="https://github.com/Mitulol/virtual-memory-pager">Virtual memory pager</a></h3><p>Demand paging with clock eviction, shared file-backed pages and a zero page to defer work. 35 test programs.</p><span class="lang">C++20</span></li><li data-tags="systems"><h3><a href="https://github.com/Mitulol/user-thread-library">User-level thread library</a></h3><p>Threads, mutexes and condition variables with timer preemption on a simulated CPU. 22 targeted tests.</p><span class="lang">C++20</span></li><li data-tags="network data"><h3><a href="https://github.com/Mitulol/MapReduce">Distributed MapReduce</a></h3><p>A manager and workers over TCP and UDP. Missed heartbeats mark a worker dead and its task is reassigned.</p><span class="lang">Python</span></li><li data-tags="network"><h3><a href="https://github.com/Mitulol/Reliable-Transport-Protocol">Reliable transport protocol</a></h3><p>In-order file delivery over lossy UDP: sliding window, checksums, retransmission and a selective-ACK variant.</p><span class="lang">C++</span></li><li data-tags="network"><h3><a href="https://github.com/Mitulol/Adaptive-Video-Streaming">Adaptive video streaming</a></h3><p>An HTTP proxy that picks video bitrate from measured throughput, plus a load balancer across video servers.</p><span class="lang">C++</span></li><li data-tags="data"><h3><a href="https://github.com/Mitulol/SearchEngine">Search engine</a></h3><p>3,062 pages indexed into three shards with a MapReduce pipeline, ranked by TF-IDF blended with PageRank.</p><span class="lang">Python, Flask</span></li><li data-tags="ml"><h3><a href="https://github.com/Mitulol/Deep-Learning-Image-Classifier">Dog breed image classifier</a></h3><p>CNN, transfer learning and Vision Transformer compared. Transfer learning raised test AUROC from 0.75 to 0.82.</p><span class="lang">PyTorch</span></li><li data-tags="web"><h3><a href="https://github.com/Mitulol/Instagram-Clone">Insta485 photo sharing app</a></h3><p>Flask REST API and React front end with infinite scroll, deployed on AWS EC2.</p><span class="lang">Python, React</span></li></ul>
+</div></section>
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Mitul Goel</h1>
-							<p>Computer Science student at the University of Michigan.<br />
-							I build games, distributed systems, and data pipelines.</p>
-							<ul class="actions">
-								<li><a href="#games" class="button scrolly">See my games</a></li>
-								<li><a href="https://gomitul.itch.io/connect-fore" target="_blank" rel="noopener" class="button primary">Play Connect Fore!</a></li>
-							</ul>
-						</div>
-					</section>
+<section class="section games" id="games"><div class="wrap">
+  <h2>Games</h2>
+  <p>Built in Unity and C# for Michigan’s game development course. You can play all three on itch.io.</p>
+  <div class="cards"><article><a href="connect-fore.html"><img src="images/connect-fore.jpg" alt="Connect Fore! title screen above a golf course at dusk" loading="lazy"></a><h3>Connect Fore!</h3><p>A golf-themed match-4 roguelike by a team of four. I built the Antigravity ball and display settings, and recorded and voiced the trailer.</p><p class="links"><a href="connect-fore.html">How I built it</a><a href="https://gomitul.itch.io/connect-fore">Play on itch.io</a></p></article><article><a href="echo-heist.html"><img src="images/echo-heist.jpg" alt="A block jumping over spikes bridged by bodies, with a laser, lift and exit" loading="lazy"></a><h3>Echo Heist</h3><p>A solo puzzle platformer where every death leaves a body you can use. I designed the mechanic, all eight levels and the systems.</p><p class="links"><a href="echo-heist.html">How I built it</a><a href="https://gomitul.itch.io/echo-heist">Play on itch.io</a></p></article><article><a href="metroid.html"><img src="images/metroid.jpg" alt="Pixel art of Samus from Metroid" loading="lazy"></a><h3>Metroid recreation</h3><p>A team rebuild of the opening area with an original level. I built enemy AI, extended the doors and polished controls.</p><p class="links"><a href="metroid.html">How I built it</a><a href="https://gomitul.itch.io/metroid-nes-eecs-494">Play on itch.io</a></p></article></div>
+</div></section>
 
-				<!-- Games -->
-					<section id="games" class="wrapper style2 spotlights">
+<section class="section" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="job">
+    <div><h3>SoftSensor.ai</h3><p>Software Engineer Intern<br><span class="when">Summer 2025</span></p></div>
+    <ul>
+      <li>Built a data platform from MongoDB through Airbyte and PostgreSQL to dbt, with more than 25 normalized models.</li>
+      <li>Wrote a synthetic data engine generating over 10 million records for testing without production data.</li>
+      <li>Built a natural-language-to-SQL interface grounded in the schema with Weaviate embeddings, and a dbt and Cube.dev semantic layer.</li>
+      <li>Built and load-tested SnapTrack, above.</li>
+    </ul>
+  </div>
+  <dl class="skills">
+    <dt>Languages</dt><dd>C, C++, Python, Go, Java, JavaScript, C#, SQL, Bash</dd>
+    <dt>Backend and web</dt><dd>FastAPI, Flask, React, REST APIs</dd>
+    <dt>Data</dt><dd>PostgreSQL, MongoDB, Redis, dbt, Airbyte, Cube.dev</dd>
+    <dt>Cloud and tooling</dt><dd>AWS EC2, Azure Container Apps, Bicep, Kubernetes, Docker, GitHub Actions, Prometheus</dd>
+    <dt>Machine learning</dt><dd>PyTorch, retrieval-augmented generation, vector search, scikit-learn, pandas</dd>
+    <dt>Games</dt><dd>Unity</dd>
+  </dl>
+</div></section>
 
-						<!-- Connect Fore! (EECS 494, Project 3) -->
-						<section>
-							<a href="connect-fore.html" class="image"><img src="images/connect-fore.jpg" alt="Connect Fore! title screen: the game logo above a golf course at dusk" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Connect Fore!</h2>
-									<p><strong>EECS 494, Project 3.</strong> A golf-themed match-4 puzzle roguelike. Drop balls onto a 9x9 board to score lines, then spend your winnings in the pro shop on clubs, fittings and special balls to build a different bag every run.</p>
-									<p>I built the Antigravity ball, the display settings, and several playtest-driven fixes, and recorded and voiced the game trailer.</p>
-									<ul class="actions">
-										<li><a href="connect-fore.html" class="button">Learn more</a></li>
-										<li><a href="https://gomitul.itch.io/connect-fore" target="_blank" rel="noopener" class="button primary">Play on itch.io</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-
-						<!-- Echo Heist (EECS 494, Project 2) -->
-						<section>
-							<a href="echo-heist.html" class="image"><img src="images/echo-heist.jpg" alt="Echo Heist: a yellow block jumps over spikes bridged by bodies, a laser, a pulley lift, and a glowing exit" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Echo Heist</h2>
-									<p><strong>EECS 494, Project 2.</strong> A solo puzzle platformer where every death leaves a body behind. Bodies bridge spike pits, block lasers, hold down pressure plates, and weigh down a counterweight lift, but each level gives you only a few lives to spend.</p>
-									<p>I designed the core mechanic and all eight levels, built the gameplay systems, and added a par and medal system that rewards solving each room with as few bodies as possible.</p>
-									<ul class="actions">
-										<li><a href="echo-heist.html" class="button">Learn more</a></li>
-										<li><a href="https://gomitul.itch.io/echo-heist" target="_blank" rel="noopener" class="button primary">Play on itch.io</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-
-						<!-- Metroid (EECS 494, Project 1) -->
-						<section>
-							<a href="metroid.html" class="image"><img src="images/metroid.jpg" alt="Pixel art of Samus from Metroid" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Metroid Recreation</h2>
-									<p><strong>EECS 494, Project 1.</strong> A team recreation of the opening area of Nintendo's 1986 <em>Metroid</em> in Unity, plus an original level built around a new eight-way air dash.</p>
-									<p>I built enemy AI (Zoomer, Reo, and screen-edge behavior), extended the door system, and polished controls across the game.</p>
-									<ul class="actions">
-										<li><a href="metroid.html" class="button">Learn more</a></li>
-										<li><a href="https://gomitul.itch.io/metroid-nes-eecs-494" target="_blank" rel="noopener" class="button primary">Play on itch.io</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-
-						<!--
-							Future projects: copy a <section> block above.
-						-->
-
-					</section>
-
-				<!-- Skills -->
-					<section id="skills" class="wrapper style3 fade-up">
-						<div class="inner">
-							<h2>Skills</h2>
-							<p>Beyond games, my background is in distributed systems, data engineering, and machine learning.</p>
-							<div class="features">
-								<section>
-									<span class="icon solid major fa-gamepad"></span>
-									<h3>Game Development</h3>
-									<p>Unity and C#: enemy AI, gameplay systems, and physics-based movement.</p>
-								</section>
-								<section>
-									<span class="icon solid major fa-server"></span>
-									<h3>Distributed Systems</h3>
-									<p>Backend services, infrastructure, and Kubernetes tooling.</p>
-								</section>
-								<section>
-									<span class="icon solid major fa-database"></span>
-									<h3>Data Engineering</h3>
-									<p>Data pipelines with PostgreSQL, MongoDB, Airbyte, and dbt.</p>
-								</section>
-								<section>
-									<span class="icon solid major fa-brain"></span>
-									<h3>Machine Learning</h3>
-									<p>NLP interfaces, vector embeddings, and retrieval-augmented generation.</p>
-								</section>
-							</div>
-						</div>
-					</section>
-
-				<!-- Contact -->
-					<section id="contact" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Get in touch</h2>
-							<ul class="contact">
-								<li>
-									<h3>Email</h3>
-									<a href="mailto:mitgoel@umich.edu">mitgoel@umich.edu</a>
-								</li>
-								<li>
-									<h3>Social</h3>
-									<ul class="icons">
-										<li><a href="https://github.com/mitulol" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-										<li><a href="https://www.linkedin.com/in/mitul-goel" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-									</ul>
-								</li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Mitul Goel. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
-				</div>
-			</footer>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<section class="section contact" id="contact"><div class="wrap">
+  <h2>I’m looking for new grad software engineering roles</h2>
+  <p>Backend, infrastructure and data work interests me most, and I’m open to relocating.</p>
+  <div class="row"><a class="btn primary" href="mailto:mitgoel@umich.edu">mitgoel@umich.edu</a><a class="btn" href="https://www.linkedin.com/in/mitul-goel">LinkedIn</a><a class="btn" href="https://github.com/Mitulol">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">&copy; Mitul Goel</div></footer>
+<script src="assets/js/site.js"></script>
+</body>
 </html>
