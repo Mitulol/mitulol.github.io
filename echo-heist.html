@@ -9,11 +9,12 @@
 <meta property="og:description" content="Echo Heist, a solo puzzle platformer by Mitul Goel built in Unity for EECS 494 at the University of Michigan.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
+<header class="bar-top"><div class="wrap top">
   <a class="name" href="index.html">Mitul Goel</a>
   <nav aria-label="Main">
     <a href="index.html#work">Work</a>
@@ -21,7 +22,11 @@
     <a href="index.html#experience">Experience</a>
     <a href="index.html#contact">Contact</a>
   </nav>
-</header>
+  <div class="tools">
+    <button type="button" id="open-palette">Search <kbd>Ctrl K</kbd></button>
+    <button type="button" id="theme">Dark</button>
+  </div>
+</div></header>
 <main id="main">
 <article class="wrap article">
 <h1>Echo Heist</h1>
@@ -75,6 +80,10 @@
 						</article>
 </main>
 <footer><div class="wrap">&copy; Mitul Goel</div></footer>
+<dialog id="palette" aria-label="Search this site">
+  <input type="text" placeholder="Jump to a project or page" aria-label="Jump to a project or page" role="combobox" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false">
+  <ul id="results" role="listbox"></ul>
+</dialog>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

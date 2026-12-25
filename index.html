@@ -9,11 +9,12 @@
 <meta property="og:description" content="Mitul Goel: backend, distributed systems, data engineering and game projects. Computer Science, University of Michigan.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
+<header class="bar-top"><div class="wrap top">
   <a class="name" href="index.html">Mitul Goel</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
@@ -21,7 +22,11 @@
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
-</header>
+  <div class="tools">
+    <button type="button" id="open-palette">Search <kbd>Ctrl K</kbd></button>
+    <button type="button" id="theme">Dark</button>
+  </div>
+</div></header>
 <main id="main">
 <div class="wrap hero">
   <div>
@@ -39,6 +44,7 @@
     <g id="r0"><rect class="node" x="360" y="20" width="112" height="52" rx="8"/><text x="416" y="42" text-anchor="middle">replica 1</text><text class="state" x="416" y="60" text-anchor="middle">healthy</text></g><g id="r1"><rect class="node" x="360" y="104" width="112" height="52" rx="8"/><text x="416" y="126" text-anchor="middle">replica 2</text><text class="state" x="416" y="144" text-anchor="middle">healthy</text></g><g id="r2"><rect class="node" x="360" y="188" width="112" height="52" rx="8"/><text x="416" y="210" text-anchor="middle">replica 3</text><text class="state" x="416" y="228" text-anchor="middle">healthy</text></g>
   </svg>
   <div class="kill"><button type="button" aria-pressed="false">Stop replica 1</button><button type="button" aria-pressed="false">Stop replica 2</button><button type="button" aria-pressed="false">Stop replica 3</button></div>
+  <p class="burst"><button type="button" class="btn" id="burst">Send a burst of traffic</button></p>
   <div class="tally" aria-live="off">
     <div><b id="ok">0</b><span>reports accepted</span></div>
     <div><b id="retried">0</b><span>retried</span></div>
@@ -69,6 +75,24 @@
   <div><h3>RAG with an evaluation harness</h3><p>Question answering over technical documentation with a locally run Phi-3 model, plus a two-judge harness that includes unanswerable trap questions.</p><p>The model grading itself missed 2 of 3 injected hallucinations, which is why the harness keeps an independent judge.</p><p class="stack">Python, Ollama, retrieval-augmented generation, Claude as second judge</p><p class="links"><a href="https://github.com/Mitulol/foundry-rag">Code and results</a></p></div>
   <figure class="figure"><div class="bar "><span>No retrieval</span><span><i style="--w:12%"></i></span><b>12%</b></div><div class="bar after"><span>With retrieval</span><span><i style="--w:92%"></i></span><b>92%</b></div><figcaption>Answer correctness in a side-by-side test.</figcaption></figure>
 </article>
+</div></section>
+
+<section class="section" id="pager"><div class="wrap">
+  <h2>Step through my memory pager</h2>
+  <p>Memory holds four pages. Read or write one and watch the clock algorithm from my <a href="https://github.com/Mitulol/virtual-memory-pager">virtual memory pager</a> decide what to evict. This is a simplified version that runs in your browser.</p>
+  <div class="pager">
+    <div class="pads" role="group" aria-label="Access a page">
+      <div><span>Read</span><button type="button" data-page="A" data-op="r" aria-label="Read page A">A</button><button type="button" data-page="B" data-op="r" aria-label="Read page B">B</button><button type="button" data-page="C" data-op="r" aria-label="Read page C">C</button><button type="button" data-page="D" data-op="r" aria-label="Read page D">D</button><button type="button" data-page="E" data-op="r" aria-label="Read page E">E</button><button type="button" data-page="F" data-op="r" aria-label="Read page F">F</button></div>
+      <div><span>Write</span><button type="button" data-page="A" data-op="w" aria-label="Write page A">A</button><button type="button" data-page="B" data-op="w" aria-label="Write page B">B</button><button type="button" data-page="C" data-op="w" aria-label="Write page C">C</button><button type="button" data-page="D" data-op="w" aria-label="Write page D">D</button><button type="button" data-page="E" data-op="w" aria-label="Write page E">E</button><button type="button" data-page="F" data-op="w" aria-label="Write page F">F</button></div>
+      <p class="row"><button type="button" class="btn primary" id="auto">Run automatically</button><button type="button" class="btn" id="reset">Reset</button></p>
+    </div>
+    <div>
+      <p class="hint">Next to be considered is on the left.</p>
+      <ol id="frames" aria-label="Pages in memory, in clock order"></ol>
+      <p id="explain" role="status">Memory is empty. Pick a page.</p>
+      <div class="stats"><div><b id="hits">0</b><span>hits</span></div><div><b id="faults">0</b><span>page faults</span></div><div><b id="writes">0</b><span>disk writes</span></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="section" aria-labelledby="more"><div class="wrap">
@@ -111,6 +135,10 @@
 </div></section>
 </main>
 <footer><div class="wrap">&copy; Mitul Goel</div></footer>
+<dialog id="palette" aria-label="Search this site">
+  <input type="text" placeholder="Jump to a project or page" aria-label="Jump to a project or page" role="combobox" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false">
+  <ul id="results" role="listbox"></ul>
+</dialog>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
